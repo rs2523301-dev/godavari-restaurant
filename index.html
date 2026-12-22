@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+< lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103d32">
+<title>GODAVARI | South Indian Kitchen</title>
+
+<style>
+:root{
+  --green:#103d32;
+  --deep:#092b24;
+  --ivory:#f7f3e9;
+  --cream:#eee7d8;
+  --copper:#bd8055;
+  --text:#252c25;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--ivory);
+  color:var(--text);
+}
+button,input,select{font-family:Arial,sans-serif}
+
+header{
+  background:var(--green);
+  color:var(--ivory);
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #ffffff22;
+}
+.logo{
+  font-size:25px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+.logo span{color:var(--copper)}
+nav{display:flex;gap:22px}
+nav a{
+  color:var(--ivory);
+  text-decoration:none;
+  font:12px Arial,sans-serif;
+  letter-spacing:1px;
+}
+.cart-link{
+  background:var(--copper);
+  color:#fff;
+  border:0;
+  border-radius:30px;
+  padding:11px 16px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.hero{
+  min-height:540px;
+  background:
+  linear-gradient(90deg,#092b24 0%,#092b24e8 48%,#092b2460 100%),
+  url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1400")
+  center/cover;
+  display:flex;
+  align-items:center;
+  padding:60px 8%;
+  color:white;
+}
+.hero-content{max-width:570px}
+.eyebrow{
+  color:#d7a77d;
+  letter-spacing:4px;
+  font:12px Arial,sans-serif;
+}
+.hero h1{
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.04;
+  margin:20px 0;
+  font-weight:normal;
+}
+.hero h1 span{color:#d6a078;font-style:italic}
+.hero p{
+  font:15px/1.8 Arial,sans-serif;
+  color:#e6e0d4;
+  max-width:440px;
+}
+.primary-btn{
+  display:inline-block;
+  margin-top:20px;
+  background:var(--copper);
+  color:white;
+  border:0;
+  padding:15px 25px;
+  text-decoration:none;
+  cursor:pointer;
+  letter-spacing:1px;
+  font-weight:bold;
+}
+
+.intro{
+  text-align:center;
+  padding:65px 20px 35px;
+}
+.intro small{
+  color:var(--copper);
+  letter-spacing:3px;
+  font:11px Arial,sans-serif;
+}
+.intro h2{
+  color:var(--green);
+  font-size:38px;
+  font-weight:normal;
+  margin:12px 0;
+}
+.intro p{
+  font:14px/1.8 Arial,sans-serif;
+  color:#777;
+  max-width:550px;
+  margin:auto;
+}
+
+.menu-section{padding:25px 6% 65px}
+.menu-heading h2{
+  color:var(--green);
+  font-size:30px;
+  font-weight:normal;
+}
+.categories{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:20px 0 25px;
+}
+.category{
+  padding:11px 20px;
+  border:1px solid var(--green);
+  background:transparent;
+  color:var(--green);
+  border-radius:30px;
+  cursor:pointer;
+}
+.category.active{
+  background:var(--green);
+  color:white;
+}
+.menu{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.food{
+  background:#fff;
+  border:1px solid #e8dfd0;
+  overflow:hidden;
+  transition:.25s;
+}
+.food:hover{transform:translateY(-5px)}
+.food-image{
+  height:175px;
+  background:var(--cream);
+}
+.food-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.food-info{padding:17px}
+.food h3{
+  color:var(--green);
+  font-size:19px;
+  margin:0 0 9px;
+}
+.food p{
+  color:#777;
+  font:12px/1.6 Arial,sans-serif;
+  min-height:38px;
+}
+.food-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+}
+.price{color:var(--copper);font-weight:bold}
+.add{
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:10px 13px;
+  cursor:pointer;
+}
+
+.about{
+  background:var(--green);
+  color:var(--ivory);
+  text-align:center;
+  padding:65px 20px;
+}
+.about h2{
+  font-size:36px;
+  font-weight:normal;
+}
+.about p{
+  font:14px/1.9 Arial,sans-serif;
+  max-width:650px;
+  margin:auto;
+  color:#d7ded5;
+}
+
+.cart-section{
+  padding:55px 6%;
+  max-width:850px;
+  margin:auto;
+}
+.cart-section h2{
+  color:var(--green);
+  font-size:32px;
+  font-weight:normal;
+}
+.cart-box,.checkout{
+  background:white;
+  border:1px solid #e8dfd0;
+  padding:22px;
+  margin-top:18px;
+}
+.cart-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+  font:14px Arial,sans-serif;
+}
+.quantity-controls{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.quantity-controls button{
+  width:30px;
+  height:30px;
+  border:1px solid #d9d0c2;
+  background:var(--ivory);
+  color:var(--green);
+  font-size:18px;
+  cursor:pointer;
+}
+.remove{
+  border:0;
+  color:#a33;
+  background:#f8eeee;
+  padding:8px 10px;
+  cursor:pointer;
+}
+.total{
+  display:flex;
+  justify-content:space-between;
+  color:var(--green);
+  font-size:22px;
+  padding:20px 0;
+}
+.checkout h3{color:var(--green)}
+.checkout input,.checkout select{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #ddd5c7;
+  background:#fff;
+  font-size:14px;
+}
+.checkout button{
+  width:100%;
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:16px;
+  margin-top:12px;
+  cursor:pointer;
+  letter-spacing:1px;
+}
+footer{
+  background:var(--deep);
+  color:#e8dfd0;
+  padding:35px 20px;
+  text-align:center;
+}
+footer strong{
+  display:block;
+  font-size:25px;
+  letter-spacing:4px;
+  color:#d6a078;
+  margin-bottom:10px;
+}
+footer p{
+  font:12px Arial,sans-serif;
+  color:#c7c9bf;
+}
+
+@media(max-width:850px){
+  .menu{grid-template-columns:repeat(2,1fr)}
+  nav{gap:12px}
+}
+@media(max-width:520px){
+  header{padding:15px 4%}
+  .logo{font-size:21px;letter-spacing:2px}
+  nav{display:none}
+  .hero{min-height:470px;padding:45px 7%}
+  .hero h1{font-size:48px}
+  .menu-section{padding:20px 4% 45px}
+  .menu{gap:11px}
+  .food-image{height:125px}
+  .food-info{padding:11px}
+  .food h3{font-size:16px}
+  .food p{font-size:11px}
+  .add{padding:9px}
+  .menu-heading h2{font-size:25px}
+  .cart-row{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<>
+
+<header>
+  <div class="logo">GODA<span>VARI</span></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#menu">MENU</a>
+    <a href="#about">OUR STORY</a>
+  </nav>
+  <button class="cart-link"
+  onclick="document.getElementById('cart').scrollIntoView()">
+    CART (<span id="cartCount">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">AUTHENTIC SOUTH INDIAN CUISINE</div>
+    <h1>A Taste of <span>Tradition.</span></h1>
+    <p>
+      Discover the authentic flavours of South India.
+      Fresh ingredients, traditional recipes and food
+      prepared with care.
+    </p>
+    <a href="#menu" class="primary-btn">EXPLORE OUR MENU</a>
+  </div>
+</section>
+
+<section class="intro">
+  <small>THE GODAVARI EXPERIENCE</small>
+  <h2>Made With Tradition</h2>
+  <p>
+    From crispy dosas to comforting idlis,
+    enjoy the timeless taste of South Indian food.
+  </p>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="menu-heading">
+    <h2>Our Signature Menu</h2>
+  </div>
+
+  <div class="categories">
+    <button class="category active"
+    onclick="filterMenu('All',this)">All</button>
+
+    <button class="category"
+    onclick="filterMenu('Dosa',this)">Dosa</button>
+
+    <button class="category"
+    onclick="filterMenu('Idli',this)">Idli</button>
+
+    <button class="category"
+    onclick="filterMenu('Uttapam',this)">Uttapam</button>
+  </div>
+
+  <div class="menu" id="menuItems"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow">OUR PHILOSOPHY</div>
+  <h2>Simple Food. Rich Heritage.</h2>
+  <p>
+    At GODAVARI, every dish celebrates the flavours
+    and traditions of South Indian cuisine.
+    Our focus is on delicious food and a memorable
+    dining experience.
+  </p>
+</section>
+
+<section class="cart-section" id="cart">
+  <h2>Your Shopping Cart</h2>
+
+  <div class="cart-box">
+    <div id="cartItems">Your cart is empty.</div>
+
+    <div class="total">
+      <strong>Total</strong>
+      <strong>₹<span id="total">0</span></strong>
+    </div>
+  </div>
+
+  <div class="checkout">
+    <h3>Complete Your Order</h3>
+
+    <input id="customerName"
+    placeholder="Your Full Name">
+
+    <input id="phone" type="tel"
+    maxlength="10"
+    placeholder="10-digit Mobile Number">
+
+    <select id="orderType">
+      <option value="Pickup">Pickup</option>
+      <option value="Delivery">Delivery</option>
+    </select>
+
+    <button onclick="placeOrder()">PLACE YOUR ORDER</button>
+  </div>
+</section>
+
+<footer>
+  <strong>GODAVARI</strong>
+  AUTHENTIC SOUTH INDIAN CUISINE
+  <p>Fresh Food · Traditional Flavours · Made With Care</p>
+</footer>
+
+<script type="module">
+import { db } from "./firebase.js";
+import {
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const foods=[
+  {
+    name:"Masala Dosa",
+    price:120,
+    image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600",
+    desc:"Crispy dosa with delicious potato masala.",
+    category:"Dosa"
+  },
+  {
+    name:"Idli Sambhar",
+    price:80,
+    image:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600",
+    desc:"Soft idlis served with sambhar.",
+    category:"Idli"
+  },
+  {
+    name:"Plain Dosa",
+    price:100,
+    image:"https://images.unsplash.com/photo-1630383249896-424e482df921?w=600",
+    desc:"Classic golden crispy dosa.",
+    category:"Dosa"
+  },
+  {
+    name:"Uttapam",
+    price:110,
+    image:"https://images.unsplash.com/photo-1630409346824-4f0e7b080087?w=600",
+    desc:"Traditional soft and savoury uttapam.",
+    category:"Uttapam"
+  }
+];
+
+let cart=[];
+
+function showMenu(category="All"){
+  const filtered=category==="All"
+    ? foods
+    : foods.filter(food=>food.category===category);
+
+  document.getElementById("menuItems").innerHTML=
+  filtered.map(food=>`
+    <div class="food">
+      <div class="food-image">
+        <img src="${food.image}" alt="${food.name}">
+      </div>
+
+      <div class="food-info">
+        <h3>${food.name}</h3>
+        <p>${food.desc}</p>
+
+        <div class="food-bottom">
+          <span class="price">₹${food.price}</span>
+          <button class="add"
+          onclick="addToCart(${foods.indexOf(food)})">
+          ADD +
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterMenu(category,button){
+  document.querySelectorAll(".category").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  showMenu(category);
+}
+
+function addToCart(index){
+  const food=foods[index];
+  const item=cart.find(x=>x.name===food.name);
+
+  if(item){
+    item.quantity++;
+  }else{
+    cart.push({...food,quantity:1});
+  }
+
+  showCart();
+}
+
+function changeQty(index,change){
+  cart[index].quantity+=change;
+
+  if(cart[index].quantity<=0){
+    cart.splice(index,1);
+  }
+
+  showCart();
+}
+
+function removeItem(index){
+  cart.splice(index,1);
+  showCart();
+}
+
+function showCart(){
+  const box=document.getElementById("cartItems");
+
+  if(cart.length===0){
+    box.textContent="Your cart is empty.";
+  }else{
+    box.innerHTML=cart.map((item,index)=>`
+      <div class="cart-row">
+        <span>${item.name}</span>
+
+        <div class="quantity-controls">
+          <button onclick="changeQty(${index},-1)">−</button>
+
+          <strong>${item.quantity}</strong>
+
+          <button onclick="changeQty(${index},1)">+</button>
+
+          <strong>₹${item.price*item.quantity}</strong>
+
+          <button class="remove"
+          onclick="removeItem(${index})">×</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const total=cart.reduce(
+    (sum,item)=>sum+item.price*item.quantity,0
+  );
+
+  document.getElementById("total").textContent=total;
+
+  document.getElementById("cartCount").textContent=
+    cart.reduce((sum,item)=>sum+item.quantity,0);
+}
+
+async function placeOrder(){
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const type=document.getElementById("orderType").value;
+
+  if(!name || !/^[0-9]{10}$/.test(phone)){
+    alert("Please enter your name and valid 10-digit mobile number.");
+    return;
+  }
+
+  if(cart.length===0){
+    alert("Please add food items to your cart.");
+    return;
+  }
+
+  const total=cart.reduce(
+    (sum,item)=>sum+item.price*item.quantity,0
+  );
+
+  try{
+    await addDoc(collection(db,"orders"),{
+      customerName:name,
+      phone:phone,
+      orderType:type,
+      items:cart.map(item=>({
+        name:item.name,
+        price:item.price,
+        quantity:item.quantity
+      })),
+      total:total,
+      status:"Pending",
+      createdAt:serverTimestamp()
+    });
+
+    alert("Order submitted successfully!");
+    cart=[];
+    showCart();
+
+  }catch(error){
+    console.error(error);
+    alert("Order failed. Please try again.");
+  }
+}
+
+window.filterMenu = filterMenu;
+window.addToCart = addToCart;
+window.changeQty = changeQty;
+window.removeItem = removeItem;
+window.placeOrder = placeOrder;
+
+showMenu();
+showCart();
+</script>
+
+</body>
+</html>
