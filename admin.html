@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -236,7 +237,11 @@ td{font-size:12px;padding:15px 13px;border-bottom:1px solid #294438;color:#d9e0d
   <div class="table-wrap">
    <table>
     <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
-    <tbody><tr><td colspan="5" class="empty">No orders loaded yet. Connect the secure database to display orders.</td></tr></tbody>
+  <tbody id="ordersTable">
+<tr>
+<td colspan="5" class="empty">Loading orders...</td>
+</tr>
+</tbody>
    </table>
   </div>
  </section>
@@ -257,46 +262,62 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 const OWNER_UID = "GKcWHQHvWyUPjh21NiWFGxC8Z043";
-    async function loadOrders() {
-  const ordersRef = collection(db, "orders");
-  const q = query(ordersRef, orderBy("createdAt", "desc"));
-
-  const snapshot = await getDocs(q);
-
-  console.log("Total Orders:", snapshot.size);
-
-  snapshot.forEach((doc) => {
-    console.log(doc.id, doc.data());
-  });
-}
-
-async function ownerLogin(){
-  const email = document.getElementById("ownerEmail").value.trim();
-  const password = document.getElementById("ownerPassword").value;
-  const errorBox = document.getElementById("loginError");
-
-  errorBox.textContent = "";
+    
+  async function loadOrders() {
+  const table = document.getElementById("ordersTable");
 
   try {
-    const result = await signInWithEmailAndPassword(
-      auth, email, password
-    );
+    const ordersRef = collection(db, "orders");
+    const q = query(ordersRef, orderBy("createdAt", "desc"));
+    const snapshot = await getDocs(q);
 
-    if(result.user.uid !== OWNER_UID){
-      await signOut(auth);
-      errorBox.textContent = "Access denied.";
-      return;
+    table.innerHTML = "";
+
+    let pending = 0;
+    let completed = 0;
+    let revenue = 0;
+
+    snapshot.forEach((document) => {
+      const data = document.data();
+
+      if (data.status === "Pending") pending++;
+      if (data.status === "Completed") completed++;
+
+      revenue += Number(data.total) || 0;
+
+      const tr = document.createElement("tr");
+
+      [
+        document.id.slice(0, 7),
+        data.customerName || "Unknown",
+        data.orderType || "-",
+        "₹" + (Number(data.total) || 0),
+        data.status || "Pending"
+      ].forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+
+      table.appendChild(tr);
+    });
+
+    if (snapshot.empty) {
+      table.innerHTML =
+        '<tr><td colspan="5" class="empty">No orders found.</td></tr>';
     }
 
-    document.getElementById("loginScreen").style.display = "none";
-await loadOrders();
-    
-  } catch(error) {
-    errorBox.textContent = "Login failed. Check your details.";
-    console.error(error);
+    document.getElementById("totalOrders").textContent = snapshot.size;
+    document.getElementById("pendingOrders").textContent = pending;
+    document.getElementById("completedOrders").textContent = completed;
+    document.getElementById("totalSales").textContent = "₹" + revenue;
+
+  } catch (error) {
+    console.error("Orders Error:", error);
+    table.innerHTML =
+      '<tr><td colspan="5" class="empty">Could not load orders.</td></tr>';
   }
 }
-
 window.ownerLogin = ownerLogin;
 </script>
 </body>
