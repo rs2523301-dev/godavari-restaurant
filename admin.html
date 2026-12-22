@@ -243,7 +243,13 @@ td{font-size:12px;padding:15px 13px;border-bottom:1px solid #294438;color:#d9e0d
 </main>
 </div>
   <script type="module">
-import { auth } from "./firebase.js";
+import { auth,db } from "./firebase.js";
+    import {
+  collection,
+  query,
+  orderBy,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 import {
   signInWithEmailAndPassword,
@@ -251,6 +257,18 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 const OWNER_UID = "GKcWHQHvWyUPjh21NiWFGxC8Z043";
+    async function loadOrders() {
+  const ordersRef = collection(db, "orders");
+  const q = query(ordersRef, orderBy("createdAt", "desc"));
+
+  const snapshot = await getDocs(q);
+
+  console.log("Total Orders:", snapshot.size);
+
+  snapshot.forEach((doc) => {
+    console.log(doc.id, doc.data());
+  });
+}
 
 async function ownerLogin(){
   const email = document.getElementById("ownerEmail").value.trim();
@@ -271,7 +289,8 @@ async function ownerLogin(){
     }
 
     document.getElementById("loginScreen").style.display = "none";
-
+await loadOrders();
+    
   } catch(error) {
     errorBox.textContent = "Login failed. Check your details.";
     console.error(error);
