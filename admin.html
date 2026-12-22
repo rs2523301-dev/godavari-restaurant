@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GODAVARI | Command Center</title>
+<style>
+:root{
+ --bg:#07130f;--panel:#10251c;--panel2:#142d22;
+ --gold:#d6ad62;--gold2:#f0d49a;
+ --text:#f5f0e5;--muted:#91a398;
+ --line:#294438;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;background:#0b1d15;border-right:1px solid var(--line);
+ padding:27px 17px;flex-shrink:0;
+}
+.brand{font:26px Georgia;letter-spacing:3px;padding:8px 12px 30px}
+.brand span{color:var(--gold)}
+.brand small{display:block;font:10px Arial;letter-spacing:4px;color:var(--muted);margin-top:8px}
+.menu-label{font-size:10px;color:#73877b;letter-spacing:2px;padding:18px 12px 10px}
+.nav{
+ display:block;padding:14px 13px;margin:5px 0;border-radius:8px;
+ color:#aab9ae;text-decoration:none;font-size:13px;
+}
+.nav.active{background:linear-gradient(100deg,#234b36,#153223);color:var(--gold2);border:1px solid #3b6347}
+.nav:hover{color:var(--gold2)}
+.sidebar-bottom{margin-top:100px;padding:15px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+.main{flex:1;min-width:0;padding:27px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.topbar small{color:var(--muted);font-size:11px;letter-spacing:2px}
+.topbar h1{font:30px Georgia;margin:8px 0 0}
+.profile{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#244b35;display:grid;place-items:center;border:1px solid var(--gold);font:17px Georgia}
+.welcome{margin:28px 0 23px}
+.welcome h2{font:24px Georgia;margin:0 0 7px}
+.welcome p{color:var(--muted);font-size:12px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{
+ background:linear-gradient(145deg,#173526,#0e2118);
+ border:1px solid #2b4938;border-radius:12px;padding:19px;
+ position:relative;overflow:hidden;
+}
+.card:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #d6ad6222;border-radius:50%;right:-35px;top:-35px}
+.card-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.card-icon{color:var(--gold);font-size:18px}
+.metric{font:30px Georgia;color:var(--gold2);margin:19px 0 8px}
+.card-foot{font-size:10px;color:#8fa596}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel h3{font:19px Georgia;margin:0}
+.panel-head span{font-size:10px;color:var(--gold)}
+.chart{height:190px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:22px 5px 0}
+.bar-wrap{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:9px;flex:1}
+.bar{width:100%;max-width:35px;border-radius:5px 5px 0 0;background:linear-gradient(#e4c17c,#8e6936);min-height:8px}
+.bar-wrap small{font-size:10px;color:var(--muted)}
+.activity{display:flex;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:4px;flex-shrink:0}
+.activity strong{font-size:12px;font-weight:normal}
+.activity p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.orders{margin-top:18px}
+.table-wrap{overflow-x:auto;margin-top:17px}
+table{width:100%;border-collapse:collapse;min-width:540px;text-align:left}
+th{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:normal;padding:13px;border-bottom:1px solid var(--line)}
+td{font-size:12px;padding:15px 13px;border-bottom:1px solid #294438;color:#d9e0d8}
+.status{color:var(--gold2);background:#8a6c302b;border:1px solid #8a6c3055;padding:6px 10px;border-radius:20px;font-size:10px}
+.empty{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .sidebar{width:65px;padding:20px 8px}
+ .brand{
+  font-size:0;
+  padding:10px 4px 25px;
+  text-align:center;
+}
+
+.brand span{display:none}
+
+.brand:before{
+  content:"G";
+  display:block;
+  font: bold 25px Georgia;
+  color:#d6ad62;
+  text-align:center;
+}
+ .brand small,.menu-label,.nav span,.sidebar-bottom{display:none}
+ .nav{text-align:center;font-size:18px;padding:14px 5px}
+ .main{padding:20px 13px}
+ .topbar h1{font-size:23px}
+ .profile{font-size:0}
+ .grid{grid-template-columns:1fr}
+ .stats{gap:9px}
+ .card{padding:14px}
+ .metric{font-size:24px}
+}
+  .login-screen{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#07130f;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-box{
+  width:100%;
+  max-width:380px;
+  background:#10251c;
+  border:1px solid #d6ad62;
+  border-radius:14px;
+  padding:28px;
+}
+.login-box h2{
+  color:#d6ad62;
+  font:28px Georgia;
+  text-align:center;
+}
+.login-box input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  background:#07130f;
+  border:1px solid #294438;
+  color:white;
+  border-radius:6px;
+}
+.login-box button{
+  width:100%;
+  padding:14px;
+  background:#d6ad62;
+  border:0;
+  margin-top:12px;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h2>GODAVARI</h2>
+    <p style="text-align:center;color:#91a398">
+      OWNER LOGIN
+    </p>
+
+    <input type="email" id="ownerEmail"
+    placeholder="Owner Email">
+
+    <input type="password" id="ownerPassword"
+    placeholder="Password">
+
+    <button onclick="ownerLogin()">SIGN IN</button>
+
+    <p id="loginError" style="color:#e88;text-align:center"></p>
+  </div>
+</div>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="brand">GODA<span>VARI</span><small>ROYAL KITCHEN</small></div>
+ <div class="menu-label">WORKSPACE</div>
+ <a class="nav active" href="#">◈ <span>Overview</span></a>
+ <a class="nav" href="#orders">▤ <span>Orders</span></a>
+ <a class="nav" href="#analytics">▥ <span>Analytics</span></a>
+ <div class="menu-label">MANAGEMENT</div>
+ <a class="nav" href="#">♧ <span>Menu Management</span></a>
+ <a class="nav" href="#">⚙ <span>Settings</span></a>
+ <div class="sidebar-bottom">GODAVARI MANAGEMENT<br>VERSION 1.0</div>
+</aside>
+
+<main class="main">
+ <div class="topbar">
+  <div>
+   <small>GODAVARI / MANAGEMENT</small>
+   <h1>Command Center</h1>
+  </div>
+  <div class="profile"><div class="avatar">G</div> OWNER PANEL</div>
+ </div>
+
+ <section class="welcome">
+  <h2>Restaurant Overview</h2>
+  <p>Your business at a glance. Welcome back, Owner.</p>
+ </section>
+
+ <section class="stats">
+  <div class="card">
+   <div class="card-top">TOTAL ORDERS <span class="card-icon">▤</span></div>
+   <div class="metric" id="totalOrders">0</div>
+   <div class="card-foot">All time orders</div>
+  </div>
+  <div class="card">
+   <div class="card-top">PENDING ORDERS <span class="card-icon">◷</span></div>
+   <div class="metric" id="pendingOrders">0</div>
+   <div class="card-foot">Awaiting attention</div>
+  </div>
+  <div class="card">
+   <div class="card-top">TOTAL REVENUE <span class="card-icon">₹</span></div>
+   <div class="metric" id="totalSales">₹0</div>
+   <div class="card-foot">Recorded sales</div>
+  </div>
+  <div class="card">
+   <div class="card-top">COMPLETED <span class="card-icon">✓</span></div>
+   <div class="metric" id="completedOrders">0</div>
+   <div class="card-foot">Successfully completed</div>
+  </div>
+ </section>
+
+ <section class="grid" id="analytics">
+  <div class="panel">
+   <div class="panel-head"><h3>Revenue Overview</h3><span>DEMO CHART</span></div>
+   <div class="chart">
+    <div class="bar-wrap"><div class="bar" style="height:35%"></div><small>MON</small></div>
+    <div class="bar-wrap"><div class="bar" style="height:55%"></div><small>TUE</small></div>
+    <div class="bar-wrap"><div class="bar" style="height:42%"></div><small>WED</small></div>
+    <div class="bar-wrap"><div class="bar" style="height:78%"></div><small>THU</small></div>
+    <div class="bar-wrap"><div class="bar" style="height:62%"></div><small>FRI</small></div>
+    <div class="bar-wrap"><div class="bar" style="height:90%"></div><small>SAT</small></div>
+    <div class="bar-wrap"><div class="bar" style="height:70%"></div><small>SUN</small></div>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h3>Recent Activity</h3><span>LIVE LATER</span></div>
+   <div class="activity"><div class="dot"></div><div><strong>Dashboard initialized</strong><p>Management panel is ready.</p></div></div>
+   <div class="activity"><div class="dot"></div><div><strong>Order system pending</strong><p>Database connection is next.</p></div></div>
+   <div class="activity"><div class="dot"></div><div><strong>GODAVARI workspace</strong><p>Royal Kitchen interface active.</p></div></div>
+  </div>
+ </section>
+
+ <section class="panel orders" id="orders">
+  <div class="panel-head"><h3>Recent Orders</h3><span>DATABASE NOT CONNECTED</span></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+    <tbody><tr><td colspan="5" class="empty">No orders loaded yet. Connect the secure database to display orders.</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+</main>
+</div>
+  <script type="module">
+import { auth } from "./firebase.js";
+
+import {
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const OWNER_UID = "GKcWHQHvWyUPjh21NiWFGxC8Z043";
+
+async function ownerLogin(){
+  const email = document.getElementById("ownerEmail").value.trim();
+  const password = document.getElementById("ownerPassword").value;
+  const errorBox = document.getElementById("loginError");
+
+  errorBox.textContent = "";
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    if(result.user.uid !== OWNER_UID){
+      await signOut(auth);
+      errorBox.textContent = "Access denied.";
+      return;
+    }
+
+    document.getElementById("loginScreen").style.display = "none";
+
+  } catch(error) {
+    errorBox.textContent = "Login failed. Check your details.";
+    console.error(error);
+  }
+}
+
+window.ownerLogin = ownerLogin;
+</script>
+</body>
+</html>
