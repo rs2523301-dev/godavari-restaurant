@@ -1,324 +1,437 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GODAVARI | Command Center</title>
-<style>
-:root{
- --bg:#07130f;--panel:#10251c;--panel2:#142d22;
- --gold:#d6ad62;--gold2:#f0d49a;
- --text:#f5f0e5;--muted:#91a398;
- --line:#294438;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-.app{display:flex;min-height:100vh}
-.sidebar{
- width:245px;background:#0b1d15;border-right:1px solid var(--line);
- padding:27px 17px;flex-shrink:0;
-}
-.brand{font:26px Georgia;letter-spacing:3px;padding:8px 12px 30px}
-.brand span{color:var(--gold)}
-.brand small{display:block;font:10px Arial;letter-spacing:4px;color:var(--muted);margin-top:8px}
-.menu-label{font-size:10px;color:#73877b;letter-spacing:2px;padding:18px 12px 10px}
-.nav{
- display:block;padding:14px 13px;margin:5px 0;border-radius:8px;
- color:#aab9ae;text-decoration:none;font-size:13px;
-}
-.nav.active{background:linear-gradient(100deg,#234b36,#153223);color:var(--gold2);border:1px solid #3b6347}
-.nav:hover{color:var(--gold2)}
-.sidebar-bottom{margin-top:100px;padding:15px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
-.main{flex:1;min-width:0;padding:27px 30px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:22px}
-.topbar small{color:var(--muted);font-size:11px;letter-spacing:2px}
-.topbar h1{font:30px Georgia;margin:8px 0 0}
-.profile{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:12px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#244b35;display:grid;place-items:center;border:1px solid var(--gold);font:17px Georgia}
-.welcome{margin:28px 0 23px}
-.welcome h2{font:24px Georgia;margin:0 0 7px}
-.welcome p{color:var(--muted);font-size:12px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{
- background:linear-gradient(145deg,#173526,#0e2118);
- border:1px solid #2b4938;border-radius:12px;padding:19px;
- position:relative;overflow:hidden;
-}
-.card:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #d6ad6222;border-radius:50%;right:-35px;top:-35px}
-.card-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-.card-icon{color:var(--gold);font-size:18px}
-.metric{font:30px Georgia;color:var(--gold2);margin:19px 0 8px}
-.card-foot{font-size:10px;color:#8fa596}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:20px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.panel h3{font:19px Georgia;margin:0}
-.panel-head span{font-size:10px;color:var(--gold)}
-.chart{height:190px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:22px 5px 0}
-.bar-wrap{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:9px;flex:1}
-.bar{width:100%;max-width:35px;border-radius:5px 5px 0 0;background:linear-gradient(#e4c17c,#8e6936);min-height:8px}
-.bar-wrap small{font-size:10px;color:var(--muted)}
-.activity{display:flex;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:4px;flex-shrink:0}
-.activity strong{font-size:12px;font-weight:normal}
-.activity p{font-size:10px;color:var(--muted);margin:5px 0 0}
-.orders{margin-top:18px}
-.table-wrap{overflow-x:auto;margin-top:17px}
-table{width:100%;border-collapse:collapse;min-width:540px;text-align:left}
-th{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:normal;padding:13px;border-bottom:1px solid var(--line)}
-td{font-size:12px;padding:15px 13px;border-bottom:1px solid #294438;color:#d9e0d8}
-.status{color:var(--gold2);background:#8a6c302b;border:1px solid #8a6c3055;padding:6px 10px;border-radius:20px;font-size:10px}
-.empty{text-align:center;color:var(--muted);padding:30px;font-size:12px}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
- .sidebar{width:65px;padding:20px 8px}
- .brand{
-  font-size:0;
-  padding:10px 4px 25px;
-  text-align:center;
-}
-
-.brand span{display:none}
-
-.brand:before{
-  content:"G";
-  display:block;
-  font: bold 25px Georgia;
-  color:#d6ad62;
-  text-align:center;
-}
- .brand small,.menu-label,.nav span,.sidebar-bottom{display:none}
- .nav{text-align:center;font-size:18px;padding:14px 5px}
- .main{padding:20px 13px}
- .topbar h1{font-size:23px}
- .profile{font-size:0}
- .grid{grid-template-columns:1fr}
- .stats{gap:9px}
- .card{padding:14px}
- .metric{font-size:24px}
-}
-  .login-screen{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#07130f;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.login-box{
-  width:100%;
-  max-width:380px;
-  background:#10251c;
-  border:1px solid #d6ad62;
-  border-radius:14px;
-  padding:28px;
-}
-.login-box h2{
-  color:#d6ad62;
-  font:28px Georgia;
-  text-align:center;
-}
-.login-box input{
-  width:100%;
-  padding:14px;
-  margin:10px 0;
-  background:#07130f;
-  border:1px solid #294438;
-  color:white;
-  border-radius:6px;
-}
-.login-box button{
-  width:100%;
-  padding:14px;
-  background:#d6ad62;
-  border:0;
-  margin-top:12px;
-  font-weight:bold;
-}
-</style>
+<meta name="theme-color" content="#07130f">
+<title>GODAVARI | Owner Command Center</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  <div class="login-screen" id="loginScreen">
+
+<div id="loginScreen" class="login-screen">
   <div class="login-box">
-    <h2>GODAVARI</h2>
-    <p style="text-align:center;color:#91a398">
-      OWNER LOGIN
-    </p>
+    <div class="login-brand">GODAVARI</div>
+    <div class="login-caption">SOUTH INDIAN KITCHEN</div>
+    <div class="login-heading">Owner Command Center</div>
+    <div class="login-hint">Sign in with your authorised owner account</div>
 
-    <input type="email" id="ownerEmail"
-    placeholder="Owner Email">
+    <div class="field">
+      <label for="ownerEmail">OWNER EMAIL</label>
+      <input id="ownerEmail" type="email" autocomplete="username"
+        placeholder="Enter owner email">
+    </div>
 
-    <input type="password" id="ownerPassword"
-    placeholder="Password">
+    <div class="field">
+      <label for="ownerPassword">PASSWORD</label>
+      <div class="password-wrap">
+        <input id="ownerPassword" type="password"
+          autocomplete="current-password" placeholder="Enter password">
+        <button class="toggle" id="toggleBtn" type="button">SHOW</button>
+      </div>
+    </div>
 
-    <button onclick="ownerLogin()">SIGN IN</button>
-
-    <p id="loginError" style="color:#e88;text-align:center"></p>
+    <button class="btn btn-gold login-btn" id="loginBtn" type="button">
+      SIGN IN
+    </button>
+    <div id="loginError" class="login-error"></div>
+    <div class="login-foot">SECURE OWNER ACCESS · GODAVARI</div>
   </div>
 </div>
-<div class="app">
 
-<aside class="sidebar">
- <div class="brand">GODA<span>VARI</span><small>ROYAL KITCHEN</small></div>
- <div class="menu-label">WORKSPACE</div>
- <a class="nav active" href="#">◈ <span>Overview</span></a>
- <a class="nav" href="#orders">▤ <span>Orders</span></a>
- <a class="nav" href="#analytics">▥ <span>Analytics</span></a>
- <div class="menu-label">MANAGEMENT</div>
- <a class="nav" href="#">♧ <span>Menu Management</span></a>
- <a class="nav" href="#">⚙ <span>Settings</span></a>
- <div class="sidebar-bottom">GODAVARI MANAGEMENT<br>VERSION 1.0</div>
-</aside>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">GODAVARI</div>
+    <div class="brand-sub">OWNER COMMAND CENTER</div>
 
-<main class="main">
- <div class="topbar">
-  <div>
-   <small>GODAVARI / MANAGEMENT</small>
-   <h1>Command Center</h1>
-  </div>
-  <div class="profile"><div class="avatar">G</div> OWNER PANEL</div>
- </div>
+    <div class="nav-title">WORKSPACE</div>
+    <button class="nav-item active" type="button">▦ &nbsp; Dashboard</button>
+    <button class="nav-item" type="button"
+      onclick="document.getElementById('ordersSection').scrollIntoView({behavior:'smooth'})">
+      ◷ &nbsp; Orders
+    </button>
 
- <section class="welcome">
-  <h2>Restaurant Overview</h2>
-  <p>Your business at a glance. Welcome back, Owner.</p>
- </section>
+    <div class="sidebar-bottom">
+      <button class="btn logout-btn" id="logoutBtn" type="button">LOG OUT</button>
+    </div>
+  </aside>
 
- <section class="stats">
-  <div class="card">
-   <div class="card-top">TOTAL ORDERS <span class="card-icon">▤</span></div>
-   <div class="metric" id="totalOrders">0</div>
-   <div class="card-foot">All time orders</div>
-  </div>
-  <div class="card">
-   <div class="card-top">PENDING ORDERS <span class="card-icon">◷</span></div>
-   <div class="metric" id="pendingOrders">0</div>
-   <div class="card-foot">Awaiting attention</div>
-  </div>
-  <div class="card">
-   <div class="card-top">TOTAL REVENUE <span class="card-icon">₹</span></div>
-   <div class="metric" id="totalSales">₹0</div>
-   <div class="card-foot">Recorded sales</div>
-  </div>
-  <div class="card">
-   <div class="card-top">COMPLETED <span class="card-icon">✓</span></div>
-   <div class="metric" id="completedOrders">0</div>
-   <div class="card-foot">Successfully completed</div>
-  </div>
- </section>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">GODAVARI / OVERVIEW</div>
+        <h1>Command Center</h1>
+      </div>
+      <div class="top-status">● SYSTEM CONNECTED</div>
+    </div>
 
- <section class="grid" id="analytics">
-  <div class="panel">
-   <div class="panel-head"><h3>Revenue Overview</h3><span>DEMO CHART</span></div>
-   <div class="chart">
-    <div class="bar-wrap"><div class="bar" style="height:35%"></div><small>MON</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:55%"></div><small>TUE</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:42%"></div><small>WED</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:78%"></div><small>THU</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:62%"></div><small>FRI</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:90%"></div><small>SAT</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:70%"></div><small>SUN</small></div>
-   </div>
-  </div>
-  <div class="panel">
-   <div class="panel-head"><h3>Recent Activity</h3><span>LIVE LATER</span></div>
-   <div class="activity"><div class="dot"></div><div><strong>Dashboard initialized</strong><p>Management panel is ready.</p></div></div>
-   <div class="activity"><div class="dot"></div><div><strong>Order system pending</strong><p>Database connection is next.</p></div></div>
-   <div class="activity"><div class="dot"></div><div><strong>GODAVARI workspace</strong><p>Royal Kitchen interface active.</p></div></div>
-  </div>
- </section>
+    <div class="grid">
+      <div class="card">
+        <div class="stat-label">TOTAL ORDERS</div>
+        <div class="stat-value" id="totalOrders">0</div>
+        <div class="stat-note">All recorded orders</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">PENDING ORDERS</div>
+        <div class="stat-value" id="pendingOrders">0</div>
+        <div class="stat-note">Awaiting processing</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">COMPLETED ORDERS</div>
+        <div class="stat-value" id="completedOrders">0</div>
+        <div class="stat-note">Successfully completed</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">ORDER REVENUE</div>
+        <div class="stat-value" id="totalRevenue">₹0</div>
+        <div class="stat-note">Recorded order value</div>
+      </div>
+    </div>
 
- <section class="panel orders" id="orders">
-  <div class="panel-head"><h3>Recent Orders</h3><span>DATABASE NOT CONNECTED</span></div>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
-  <tbody id="ordersTable">
-<tr>
-<td colspan="5" class="empty">Loading orders...</td>
-</tr>
-</tbody>
-   </table>
-  </div>
- </section>
-</main>
+    <section class="section" id="ordersSection">
+      <div class="section-head">
+        <h2>Recent Orders</h2>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Search customer...">
+          <select id="filterStatus">
+            <option value="All">All Orders</option>
+            <option value="Pending">Pending</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Ready">Ready</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ORDER ID</th>
+              <th>CUSTOMER</th>
+              <th>TYPE</th>
+              <th>TOTAL</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+            <tr><td colspan="6" class="empty">Waiting for orders...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 </div>
-  <script type="module">
-import { auth,db } from "./firebase.js";
-    import {
-  collection,
-  query,
-  orderBy,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+<div class="modal" id="detailsModal">
+  <div class="modal-box">
+    <h2>Order Details</h2>
+    <div id="detailsContent"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="printBtn" type="button">PRINT BILL</button>
+      <button class="btn secondary" id="closeModal" type="button">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
 import {
-  signInWithEmailAndPassword,
-  signOut
+  collection,onSnapshot,doc,updateDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {
+  signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-const OWNER_UID = "GKcWHQHvWyUPjh21NiWFGxC8Z043";
-    
-  async function loadOrders() {
-  const table = document.getElementById("ordersTable");
+const OWNER_UID="GKcWHQHvWyUPjh21NiWFGxC8Z043";
+const $=id=>document.getElementById(id);
 
-  try {
-    const ordersRef = collection(db, "orders");
-    const q = query(ordersRef, orderBy("createdAt", "desc"));
-    const snapshot = await getDocs(q);
+let orders=[];
+let selectedOrder=null;
+let unsubscribe=null;
 
-    table.innerHTML = "";
+function toast(message){
+  const box=$("toast");
+  box.textContent=message;
+  box.style.display="block";
+  setTimeout(()=>box.style.display="none",2600);
+}
 
-    let pending = 0;
-    let completed = 0;
-    let revenue = 0;
+function escapeText(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
 
-    snapshot.forEach((document) => {
-      const data = document.data();
+function money(value){
+  return "₹"+(Number(value)||0).toLocaleString("en-IN");
+}
 
-      if (data.status === "Pending") pending++;
-      if (data.status === "Completed") completed++;
+function showError(message){
+  $("loginError").textContent=message;
+  $("loginError").style.display="block";
+}
 
-      revenue += Number(data.total) || 0;
+async function login(){
+  const email=$("ownerEmail").value.trim();
+  const password=$("ownerPassword").value;
+  $("loginError").style.display="none";
 
-      const tr = document.createElement("tr");
+  if(!email||!password){
+    showError("Enter your owner email and password.");
+    return;
+  }
 
-      [
-        document.id.slice(0, 7),
-        data.customerName || "Unknown",
-        data.orderType || "-",
-        "₹" + (Number(data.total) || 0),
-        data.status || "Pending"
-      ].forEach(value => {
-        const td = document.createElement("td");
-        td.textContent = value;
-        tr.appendChild(td);
-      });
+  const button=$("loginBtn");
+  button.disabled=true;
+  button.textContent="SIGNING IN...";
 
-      table.appendChild(tr);
-    });
+  try{
+    const credential=await signInWithEmailAndPassword(auth,email,password);
 
-    if (snapshot.empty) {
-      table.innerHTML =
-        '<tr><td colspan="5" class="empty">No orders found.</td></tr>';
+    if(credential.user.uid!==OWNER_UID){
+      await signOut(auth);
+      showError("This account is not authorised as the GODAVARI owner.");
+      return;
     }
-
-    document.getElementById("totalOrders").textContent = snapshot.size;
-    document.getElementById("pendingOrders").textContent = pending;
-    document.getElementById("completedOrders").textContent = completed;
-    document.getElementById("totalSales").textContent = "₹" + revenue;
-
-  } catch (error) {
-    console.error("Orders Error:", error);
-    table.innerHTML =
-      '<tr><td colspan="5" class="empty">Could not load orders.</td></tr>';
+  }catch(error){
+    console.error(error);
+    const messages={
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/user-not-found":"Owner account was not found.",
+      "auth/wrong-password":"Incorrect password.",
+      "auth/too-many-requests":"Too many attempts. Wait and try again.",
+      "auth/network-request-failed":"Network error. Check your internet connection.",
+      "auth/invalid-email":"Enter a valid email address."
+    };
+    showError(messages[error.code]||"Sign in failed. Check your details and internet.");
+  }finally{
+    button.disabled=false;
+    button.textContent="SIGN IN";
   }
 }
-window.ownerLogin = ownerLogin;
+
+function logout(){
+  signOut(auth).catch(error=>toast(error.message));
+}
+
+function startListening(){
+  if(unsubscribe)unsubscribe();
+
+  unsubscribe=onSnapshot(collection(db,"orders"),snapshot=>{
+    orders=snapshot.docs.map(item=>({
+      id:item.id,...item.data()
+    }));
+
+    orders.sort((a,b)=>{
+      const first=a.createdAt?.seconds||0;
+      const second=b.createdAt?.seconds||0;
+      return second-first;
+    });
+
+    render();
+  },error=>{
+    console.error("Orders listener:",error);
+    toast("Unable to load orders. Check Firestore rules.");
+  });
+}
+
+function render(){
+  $("totalOrders").textContent=orders.length;
+  $("pendingOrders").textContent=
+    orders.filter(o=>(o.status||"Pending")==="Pending").length;
+  $("completedOrders").textContent=
+    orders.filter(o=>o.status==="Completed").length;
+
+  const revenue=orders.reduce((sum,o)=>
+    sum+(Number(o.total)||0),0);
+  $("totalRevenue").textContent=money(revenue);
+
+  const query=$("searchInput").value.toLowerCase();
+  const filter=$("filterStatus").value;
+
+  const visible=orders.filter(o=>{
+    const name=String(o.customerName||"").toLowerCase();
+    const phone=String(o.phone||"");
+    const matches=name.includes(query)||phone.includes(query);
+    const status=o.status||"Pending";
+    return matches&&(filter==="All"||filter===status);
+  });
+
+  if(!visible.length){
+    $("ordersBody").innerHTML=
+      '<tr><td colspan="6" class="empty">No matching orders found.</td></tr>';
+    return;
+  }
+
+  $("ordersBody").innerHTML=visible.map(o=>`
+    <tr>
+      <td>#${escapeText(o.id.slice(0,7))}</td>
+      <td>${escapeText(o.customerName||"Customer")}</td>
+      <td>${escapeText(o.orderType||"Pickup")}</td>
+      <td>${money(o.total)}</td>
+      <td><span class="status">${escapeText(o.status||"Pending")}</span></td>
+      <td>
+        <button class="action" data-view="${escapeText(o.id)}">VIEW</button>
+        <button class="action" data-update="${escapeText(o.id)}">UPDATE</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function showDetails(order){
+  selectedOrder=order;
+
+  const items=Array.isArray(order.items)?order.items:[];
+  const itemHTML=items.map(item=>`
+    <div class="detail-line">
+      <span>${escapeText(item.name)} × ${Number(item.quantity)||1}</span>
+      <b>${money((Number(item.price)||0)*(Number(item.quantity)||1))}</b>
+    </div>
+  `).join("");
+
+  $("detailsContent").innerHTML=`
+    <div class="detail-line"><span>Order ID</span><b>${escapeText(order.id)}</b></div>
+    <div class="detail-line"><span>Customer</span><b>${escapeText(order.customerName)}</b></div>
+    <div class="detail-line"><span>Phone</span><b>${escapeText(order.phone)}</b></div>
+    <div class="detail-line"><span>Order type</span><b>${escapeText(order.orderType)}</b></div>
+    <div class="detail-line"><span>Address</span><b>${escapeText(order.address||"Not provided")}</b></div>
+    <div class="detail-line"><span>Payment</span><b>${escapeText(order.paymentMethod||"Not specified")}</b></div>
+    <h3>Items</h3>
+    ${itemHTML}
+    <div class="detail-line"><span>Total</span><b>${money(order.total)}</b></div>
+    <div class="detail-line"><span>Status</span><b>${escapeText(order.status||"Pending")}</b></div>
+  `;
+
+  $("detailsModal").style.display="flex";
+}
+
+async function changeStatus(id){
+  const order=orders.find(o=>o.id===id);
+  if(!order)return;
+
+  const options=["Pending","Preparing","Ready","Completed","Cancelled"];
+  const current=order.status||"Pending";
+  const next=options[(options.indexOf(current)+1)%options.length];
+
+  if(!confirm("Change order status from "+current+" to "+next+"?"))return;
+
+  try{
+    await updateDoc(doc(db,"orders",id),{status:next});
+    toast("Order status updated.");
+  }catch(error){
+    console.error(error);
+    toast("Update failed. Check Firestore permissions.");
+  }
+}
+
+function printBill(){
+  if(!selectedOrder)return;
+
+  const order=selectedOrder;
+  const items=Array.isArray(order.items)?order.items:[];
+  const itemHTML=items.map(item=>`
+    <tr>
+      <td>${escapeText(item.name)}</td>
+      <td>${Number(item.quantity)||1}</td>
+      <td>${money((Number(item.price)||0)*(Number(item.quantity)||1))}</td>
+    </tr>
+  `).join("");
+
+  const win=window.open("","_blank","width=600,height=700");
+  if(!win){
+    toast("Allow pop-ups to print the bill.");
+    return;
+  }
+
+  win.document.write(`
+    <!DOCTYPE html><html><head><title>GODAVARI Bill</title>
+    <style>
+      body{font-family:Arial;padding:25px;color:#222}
+      h1{text-align:center;letter-spacing:4px}
+      p{text-align:center;font-size:12px}
+      table{width:100%;border-collapse:collapse;margin-top:25px}
+      td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+      .total{text-align:right;font-size:20px;margin-top:25px}
+    </style></head><body>
+    <h1>GODAVARI</h1><p>SOUTH INDIAN KITCHEN</p>
+    <hr>
+    <p>Order: ${escapeText(order.id)}</p>
+    <p>Customer: ${escapeText(order.customerName)}</p>
+    <p>Phone: ${escapeText(order.phone)}</p>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+    <tbody>${itemHTML}</tbody></table>
+    <div class="total">Total: ${money(order.total)}</div>
+    <p>Thank you for ordering!</p>
+    <script>window.onload=()=>window.print();<\/script>
+    </body></html>
+  `);
+  win.document.close();
+}
+
+$("loginBtn").addEventListener("click",login);
+$("toggleBtn").addEventListener("click",()=>{
+  const input=$("ownerPassword");
+  const visible=input.type==="password";
+  input.type=visible?"text":"password";
+  $("toggleBtn").textContent=visible?"HIDE":"SHOW";
+});
+$("ownerPassword").addEventListener("keydown",event=>{
+  if(event.key==="Enter")login();
+});
+$("ownerEmail").addEventListener("keydown",event=>{
+  if(event.key==="Enter")$("ownerPassword").focus();
+});
+$("logoutBtn").addEventListener("click",()=>{
+  if(confirm("Are you sure you want to log out?"))logout();
+});
+$("searchInput").addEventListener("input",render);
+$("filterStatus").addEventListener("change",render);
+$("closeModal").addEventListener("click",()=>{
+  $("detailsModal").style.display="none";
+});
+$("printBtn").addEventListener("click",printBill);
+
+$("ordersBody").addEventListener("click",event=>{
+  const view=event.target.closest("[data-view]");
+  const update=event.target.closest("[data-update]");
+
+  if(view){
+    const order=orders.find(o=>o.id===view.dataset.view);
+    if(order)showDetails(order);
+  }
+  if(update)changeStatus(update.dataset.update);
+});
+
+$("detailsModal").addEventListener("click",event=>{
+  if(event.target===$("detailsModal")){
+    $("detailsModal").style.display="none";
+  }
+});
+
+onAuthStateChanged(auth,user=>{
+  if(user&&user.uid===OWNER_UID){
+    $("loginScreen").style.display="none";
+    $("app").style.display="block";
+    startListening();
+  }else{
+    if(unsubscribe){
+      unsubscribe();
+      unsubscribe=null;
+    }
+    $("app").style.display="none";
+    $("loginScreen").style.display="flex";
+  }
+});
+
+window.__godavariModuleReady=true;
 </script>
+
 </body>
 </html>
